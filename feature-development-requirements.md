@@ -45,13 +45,13 @@ This document defines the **development standards and requirements** for feature
 
 ## Feature Maturity Levels
 
-Components in ODH and RHOAI follow a structured maturity progression with mandatory governance requirements:
+Components in ODH and RHOAI must meet the governance requirements for their maturity level.
 
 ### Component Integration Lifecycle
 
-All component integrations must progress through defined maturity stages with proper governance approval:
+Dev Preview (DP) is a standalone offering. Components can enter Tech Preview without a prior Dev Preview release.
 
-1. **Dev Preview** → 2. **Tech Preview** → 3. **General Availability (GA)** → 4. **Obsolete/Deprecated**
+GA releases must exclude features while they are classified as Dev Preview. To onboard a feature for a GA release, complete the Tech Preview requirements and use the GA onboarding epic.
 
 #### Mandatory Prerequisites (All Levels)
 - **Architect Council Approval**: An approved RFE (Request for Enhancement) by the Architect Council is **non-negotiable**
@@ -60,9 +60,9 @@ All component integrations must progress through defined maturity stages with pr
 
 | Feature Level | Repository Location | Support Model | Release Process | Integration Requirements | Jira Template |
 |---------------|-------------------|---------------|-----------------|-----------------------------------------------------------------------------|---------------|
-| **Dev Preview** | [opendatahub-io](https://github.com/opendatahub-io) | Unsupported/Experimental | Fast release in RHOAI only | Must meet [Dev Preview standards](#dev-preview-features) | [RHOAIENG-31244](https://issues.redhat.com/browse/RHOAIENG-31244) |
-| **Tech Preview** | [opendatahub-io](https://github.com/opendatahub-io) | Limited Community Support | Fast release in RHOAI only | Must meet [Tech Preview standards](#tech-preview-features) | [RHOAIENG-31290](https://issues.redhat.com/browse/RHOAIENG-31290) |
-| **RHOAI Features (GA)** | [red-hat-data-services](https://github.com/red-hat-data-services) | Full Red Hat Support | Released as part of RHOAI | Must complete Tech Preview + [RHOAI integration standards](#rhoai-features-tech-preview-or-ga) | [RHOAIENG-31303](https://issues.redhat.com/browse/RHOAIENG-31303) |
+| **Dev Preview** | [opendatahub-io](https://github.com/opendatahub-io) | Unsupported/Experimental | Fast release in RHOAI only | Must meet [Dev Preview standards](#dev-preview-features) | [RHAI-49450](https://redhat.atlassian.net/browse/RHAI-49450) |
+| **Tech Preview** | [opendatahub-io](https://github.com/opendatahub-io) | Limited Community Support | Fast release in RHOAI only | Must meet [Tech Preview standards](#tech-preview-features) | [RHAI-49481](https://redhat.atlassian.net/browse/RHAI-49481) |
+| **RHOAI Features (GA)** | [red-hat-data-services](https://github.com/red-hat-data-services) | Full Red Hat Support | Released as part of RHOAI | Must complete Tech Preview + [RHOAI integration standards](#rhoai-features-tech-preview-or-ga) | [RHAI-49520](https://redhat.atlassian.net/browse/RHAI-49520) |
 | **ODH Features** | [opendatahub-io](https://github.com/opendatahub-io) | Limited Community Support | Released as part of ODH | Must meet [ODH integration standards](#odh-features) | N/A |
 | **Obsolete/Deprecated** | Various | End-of-Life | Removal from future releases | Follow [deprecation process](#obsolete-and-deprecated-features) | TBD |
 
@@ -74,19 +74,19 @@ To onboard a new component into the ODH/RHOAI platform operator, follow the stru
 
 ### Step 1: Select Your Maturity Level
 
-Choose the appropriate entry point for your component:
+Choose the target maturity level for your component:
 
-- **Dev Preview**: For experimental/early-stage components
+- **Dev Preview**: Standalone offering for experimental or early-stage components
 - **Tech Preview**: For more stable components ready for broader testing  
 - **General Availability (GA)**: For production-ready components (must complete Tech Preview first)
 
 ### Step 2: Clone the Appropriate Jira Template and Follow Workflow Steps
 
 #### For Dev Preview Components
-**Clone [RHOAIENG-31244](https://issues.redhat.com/browse/RHOAIENG-31244)** to onboard a new component into ODH/RHOAI platform operator as Dev Preview
+**Clone [RHAI-49450](https://redhat.atlassian.net/browse/RHAI-49450)** to onboard a new component into ODH/RHOAI platform operator as Dev Preview
 
 **Process:**
-1. Navigate to [RHOAIENG-31244](https://issues.redhat.com/browse/RHOAIENG-31244)
+1. Navigate to [RHAI-49450](https://redhat.atlassian.net/browse/RHAI-49450)
 2. Use "RHOAIENG: Clone Epic & child issues" to create your component-specific epic
 3. Update the component name in the cloned epic title
 4. Complete the following workflow steps (from template child issues):
@@ -103,18 +103,18 @@ Choose the appropriate entry point for your component:
 9. **Add component to Jira** - Contact Rick Dixon to have component added to Jira tracking
 
 #### For Tech Preview Components  
-**Clone [RHOAIENG-31290](https://issues.redhat.com/browse/RHOAIENG-31290)** to onboard a new component into ODH/RHOAI platform operator as Tech Preview
+**Clone [RHAI-49481](https://redhat.atlassian.net/browse/RHAI-49481)** to onboard a new component into ODH/RHOAI platform operator as Tech Preview
 
 **Process:**
-1. Navigate to [RHOAIENG-31290](https://issues.redhat.com/browse/RHOAIENG-31290)
+1. Navigate to [RHAI-49481](https://redhat.atlassian.net/browse/RHAI-49481)
 2. Use "RHOAIENG: Clone Epic & child issues" to create your component-specific epic
 3. Update the component name in the cloned epic title
 4. Complete the following workflow steps (from template child issues):
 
 **Tech Preview Workflow Steps:**
 1. **Integration with RHOAI operator** (2 week notice!) - Complete RHOAI operator integration with monitoring and API documentation
-2. **Integration with ODH operator** (2 week notice!) - If not completed in Dev Preview, follow ODH integration steps
-3. **Repository added to ODH/RHOAI** - If not completed in Dev Preview, add repository to organizations
+2. **Integration with ODH operator** (2 week notice!) - If not already completed, follow ODH integration steps
+3. **Repository added to ODH/RHOAI** - If not already completed, add repository to organizations
 4. **Create component in Jira** - Contact Rick Dixon to add component to Jira tracking
 5. **Test with disconnected environment** - Validate functionality in air-gapped environments using [disconnected cluster setup](https://spaces.redhat.com/spaces/RHODS/pages/339591460/Create+a+disconnected+cluster+install+RHOAI+and+delete+it+when+finished)
 6. **Multi-Architecture Support** - Support all RHOAI architectures including x86, Power, Z, and aarch64 (RHOAI 2.25+)
@@ -131,18 +131,18 @@ Choose the appropriate entry point for your component:
 17. **Add support for the new component in QE repositories** - Update ods-ci, Jenkins, and olminstall repositories
 
 #### For General Availability Components
-**Clone [RHOAIENG-31303](https://issues.redhat.com/browse/RHOAIENG-31303)** to onboard a new component into ODH/RHOAI platform operator as GA
+**Clone [RHAI-49520](https://redhat.atlassian.net/browse/RHAI-49520)** to onboard a new component into ODH/RHOAI platform operator as GA
 
 **Prerequisites:** Must have completed Tech Preview requirements first
 
 **Process:**
-1. Navigate to [RHOAIENG-31303](https://issues.redhat.com/browse/RHOAIENG-31303)
+1. Navigate to [RHAI-49520](https://redhat.atlassian.net/browse/RHAI-49520)
 2. Use "RHOAIENG: Clone Epic & child issues" to create your component-specific epic
 3. Update the component name in the cloned epic title
 4. Complete the following workflow steps (from template child issues):
 
 **General Availability Workflow Steps:**
-1. **Ensure everything was completed under Tech Preview** - Verify all Tech Preview requirements from [RHOAIENG-31290](https://issues.redhat.com/browse/RHOAIENG-31290) are satisfied
+1. **Ensure everything was completed under Tech Preview** - Verify all Tech Preview requirements from [RHAI-49481](https://redhat.atlassian.net/browse/RHAI-49481) are satisfied
 2. **Security Requirements** - Resolve any exceptions raised in Tech Preview and complete security architecture review for major feature changes
 3. **Acceptance Criteria** - Complete final validation including:
    - Requirements validation by Business Unit and owning team
@@ -183,7 +183,7 @@ RHOAI features must satisfy all [ODH requirements](#odh-features) **plus** the a
 
 ## ODH Features
 
-To transition a [Dev Preview feature](#dev-preview-features) to an ODH feature, the requirements below must be met. It's recommended to initiate this process **one month prior** to integration.
+An ODH feature must meet the requirements below. It's recommended to initiate this process **one month prior** to integration.
 
 <h3 id="security-requirements-odh">Security Requirements</h3>
 
@@ -219,11 +219,11 @@ To transition a [Dev Preview feature](#dev-preview-features) to an ODH feature, 
 
 ## Dev Preview Features
 
-Dev Preview features follow [Red Hat's Dev Preview](https://access.redhat.com/support/offerings/devpreview) guidelines and represent the entry point for new component integrations:
+Dev Preview is a standalone offering that follows [Red Hat's Dev Preview](https://access.redhat.com/support/offerings/devpreview) guidelines.
 
 <h3 id="prerequisites-dev-preview">Prerequisites</h3>
 - **Approved RFE** by the Architect Council with associated STRAT document (title must include "Dev Preview")
-- **Jira Template**: Use [RHOAIENG-31244](https://issues.redhat.com/browse/RHOAIENG-31244)
+- **Jira Template**: Use [RHAI-49450](https://redhat.atlassian.net/browse/RHAI-49450)
 
 <h3 id="repository-and-documentation-dev-preview">Repository and Documentation</h3>
 - **Repository Location** - Should ideally be part of the ODH organization
@@ -235,9 +235,6 @@ Dev Preview features follow [Red Hat's Dev Preview](https://access.redhat.com/su
 - **Multi-Architecture Support** *(Optional)* - Support for ODH/RHOAI architectures preferred but not required
 - **FIPS Exception** - Obtain ["Designed for FIPS" exception](https://spaces.redhat.com/display/RHODS/Dev+Preview+and+FIPS+and+Disconnected) if requirements cannot be met
 
-### Progression Path
-- **Next Step**: Advance to [Tech Preview](#tech-preview-features) after meeting stability and maturity requirements
-
 ### Future Considerations
 - **API Design** - TODO: [Define APIs and implementation approach for seamless v1 integration](https://issues.redhat.com/browse/RHOAIENG-26470)
 
@@ -245,12 +242,12 @@ Dev Preview features follow [Red Hat's Dev Preview](https://access.redhat.com/su
 
 ## Tech Preview Features
 
-Tech Preview features follow [Red Hat's Tech Preview](https://access.redhat.com/support/offerings/techpreview) guidelines and represent the next maturity level after Dev Preview:
+Tech Preview features follow [Red Hat's Tech Preview](https://access.redhat.com/support/offerings/techpreview) guidelines.
 
 <h3 id="prerequisites-tech-preview">Prerequisites</h3>
-- **Must have completed Dev Preview requirements** or demonstrate equivalent maturity
+- **Maturity**: Meet Dev Preview requirements or demonstrate equivalent maturity
 - **Approved RFE** by the Architect Council with associated STRAT document (title must include "Tech Preview")
-- **Jira Template**: Use [RHOAIENG-31290](https://issues.redhat.com/browse/RHOAIENG-31290)
+- **Jira Template**: Use [RHAI-49481](https://redhat.atlassian.net/browse/RHAI-49481)
 
 <h3 id="repository-and-documentation-tech-preview">Repository and Documentation</h3>
 - **Repository Location** - Should be part of the ODH organization
@@ -266,7 +263,7 @@ Tech Preview features follow [Red Hat's Tech Preview](https://access.redhat.com/
 
 ### Progression to GA
 - **GA Prerequisites** - Must complete all Tech Preview requirements before advancing to General Availability
-- **GA Template**: Use [RHOAIENG-31303](https://issues.redhat.com/browse/RHOAIENG-31303) for GA progression
+- **GA Template**: Use [RHAI-49520](https://redhat.atlassian.net/browse/RHAI-49520) for GA progression
 
 ---
 
@@ -304,9 +301,9 @@ Components may become obsolete or deprecated due to technology evolution, securi
 1. **Review Requirements**: Understand the requirements for your target maturity level using this document
 2. **Obtain Prerequisites**: Ensure you have Architect Council RFE approval and STRAT document
 3. **Clone Jira Template**: Use the appropriate template based on your component's maturity:
-   - **Dev Preview**: Clone [RHOAIENG-31244](https://issues.redhat.com/browse/RHOAIENG-31244)
-   - **Tech Preview**: Clone [RHOAIENG-31290](https://issues.redhat.com/browse/RHOAIENG-31290)
-   - **General Availability**: Clone [RHOAIENG-31303](https://issues.redhat.com/browse/RHOAIENG-31303)
+   - **Dev Preview**: For a standalone Dev Preview offering, clone [RHAI-49450](https://redhat.atlassian.net/browse/RHAI-49450)
+   - **Tech Preview**: Clone [RHAI-49481](https://redhat.atlassian.net/browse/RHAI-49481)
+   - **General Availability**: After completing Tech Preview requirements, clone [RHAI-49520](https://redhat.atlassian.net/browse/RHAI-49520)
 4. **Follow Template Steps**: Complete all child issues in your cloned epic
 5. **Meet Technical Requirements**: Ensure your component meets all requirements for your target maturity level
 
